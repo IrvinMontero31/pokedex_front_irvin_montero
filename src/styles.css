@@ -46,3 +46,9 @@ button:active {
 button:focus-visible {
   outline: 4px solid #ffffff;
 }
+
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}

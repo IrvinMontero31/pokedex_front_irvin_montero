@@ -1,0 +1,8 @@
+<dialog #ventana (cancel)="cancelar.emit()">
+  <p>{{ mensaje }}</p>
+
+  <div class="acciones">
+    <button (click)="cancelar.emit()">Cancelar</button>
+    <button class="peligro" [disabled]="ocupado" (click)="aceptar.emit()">Eliminar</button>
+  </div>
+</dialog>

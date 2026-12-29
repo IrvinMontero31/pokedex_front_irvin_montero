@@ -57,6 +57,10 @@
       </div>
     }
 
+    @if (aviso) {
+      <p class="mensaje" role="alert">{{ aviso }}</p>
+    }
+
     @if (seleccionado) {
       <div class="equipo">
         <section class="cuadricula">
@@ -69,12 +73,27 @@
           }
         </section>
 
-        <app-pokemon-detalle [pokemon]="seleccionado" />
+    <app-pokemon-detalle
+      [pokemon]="seleccionado"
+      [ocupado]="ocupado"
+      (subirNivel)="subirNivel(seleccionado)"
+      (eliminar)="porEliminar = seleccionado"
+        />
       </div>
     } @else if (equipo.length > 0) {
       <p class="mensaje">Ningún Pokémon coincide con tu búsqueda.</p>
     } @else {
            <p class="mensaje">No hay Pokémon registrados.</p>
+    }
+
+
+        @if (porEliminar) {
+      <app-confirmar
+        [mensaje]="'¿Eliminar a ' + porEliminar.nombre + '? Esta acción no se puede deshacer.'"
+        [ocupado]="ocupado"
+        (aceptar)="eliminar(porEliminar)"
+        (cancelar)="porEliminar = null"
+      />
     }
 
     @if (mostrarFormulario) {

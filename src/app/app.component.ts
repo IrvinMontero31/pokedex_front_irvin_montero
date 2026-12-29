@@ -1,3 +1,4 @@
+import { HttpErrorResponse } from '@angular/common/http';
 import { Component, OnInit, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { forkJoin } from 'rxjs';
@@ -5,6 +6,7 @@ import { EntrenadorCardComponent } from './components/entrenador-card/entrenador
 import { PokemonCardComponent } from './components/pokemon-card/pokemon-card.component';
 import { PokemonDetalleComponent } from './components/pokemon-detalle/pokemon-detalle.component';
 import { PokemonFormComponent } from './components/pokemon-form/pokemon-form.component';
+import { ConfirmarComponent } from './components/confirmar/confirmar.component';
 import { Entrenador } from './models/entrenador.model';
 import { Pokemon } from './models/pokemon.model';
 import { PokemonService } from './services/pokemon.service';
@@ -14,6 +16,7 @@ import { PokemonService } from './services/pokemon.service';
   standalone: true,
     imports: [
     FormsModule,
+    ConfirmarComponent,
     EntrenadorCardComponent,
     PokemonCardComponent,
     PokemonDetalleComponent,
@@ -35,6 +38,9 @@ export class AppComponent implements OnInit {
   busqueda = '';
   orden = '';
   mostrarFormulario = false;
+  porEliminar: Pokemon | null = null;
+  ocupado = false;
+  aviso = '';
   cargando = true;
   error = '';
 
@@ -101,6 +107,7 @@ export class AppComponent implements OnInit {
   abrirEquipo(entrenador: Entrenador | null): void {
     this.elegido = entrenador;
     this.seleccionadoId = null;
+    this.aviso = '';
     this.limpiarFiltros();
     this.vista = 'equipo';
   }
@@ -121,6 +128,40 @@ export class AppComponent implements OnInit {
     this.limpiarFiltros();
     this.seleccionadoId = nuevo.id;
     this.mostrarFormulario = false;
+  }
+
+    subirNivel(pokemon: Pokemon): void {
+    this.ocupado = true;
+    this.aviso = '';
+
+    this.pokemonService.actualizarNivel(pokemon.id, pokemon.nivel + 1).subscribe({
+      next: (actualizado) => {
+        this.pokemones = this.pokemones.map((p) => (p.id === actualizado.id ? actualizado : p));
+        this.seleccionadoId = actualizado.id;
+        this.ocupado = false;
+      },
+      error: (respuesta) => this.mostrarError(respuesta)
+    });
+  }
+
+  eliminar(pokemon: Pokemon): void {
+    this.ocupado = true;
+    this.aviso = '';
+
+    this.pokemonService.eliminar(pokemon.id).subscribe({
+      next: () => {
+        this.pokemones = this.pokemones.filter((p) => p.id !== pokemon.id);
+        this.porEliminar = null;
+        this.ocupado = false;
+      },
+      error: (respuesta) => this.mostrarError(respuesta)
+    });
+  }
+
+  private mostrarError(respuesta: HttpErrorResponse): void {
+    this.aviso = respuesta.error?.mensaje ?? 'No se pudo conectar con el servidor';
+    this.porEliminar = null;
+    this.ocupado = false;
   }
 
 }

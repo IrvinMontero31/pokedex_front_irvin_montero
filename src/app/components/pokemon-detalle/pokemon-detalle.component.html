@@ -33,4 +33,10 @@
 
   <div class="fila"><span>Entrenador</span><strong>{{ pokemon.entrenador.nombre }}</strong></div>
   <div class="fila"><span>Captura</span><strong>{{ pokemon.fechaCaptura || 'Sin fecha' }}</strong></div>
+
+  <button class="subir" [disabled]="ocupado || pokemon.nivel >= 100" (click)="subirNivel.emit()">
+  {{ pokemon.nivel >= 100 ? 'Nivel máximo' : 'Subir de nivel' }}
+  </button>
+  <button class="eliminar" [disabled]="ocupado" (click)="eliminar.emit()">Eliminar</button>
+
 </aside>

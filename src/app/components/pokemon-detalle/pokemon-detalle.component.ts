@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { Pokemon } from '../../models/pokemon.model';
 import { SIN_IMAGEN, usarImagenGenerica } from '../../utils/imagen';
 import { colorTipo } from '../../utils/tipos';
@@ -12,6 +12,9 @@ import { colorTipo } from '../../utils/tipos';
 })
 export class PokemonDetalleComponent {
   @Input({ required: true }) pokemon!: Pokemon;
+  @Input() ocupado = false;
+  @Output() subirNivel = new EventEmitter<void>();
+  @Output() eliminar = new EventEmitter<void>();
 
   readonly sinImagen = SIN_IMAGEN;
   readonly usarImagenGenerica = usarImagenGenerica;

@@ -65,3 +65,16 @@ p {
   margin: 0;
   line-height: 1.55;
 }
+
+.subir {
+  background: #2f8f5b;
+  color: #ffffff;
+}
+
+.subir:hover {
+  background: #26774b;
+}
+
+.eliminar {
+  color: #a3261c;
+}
