@@ -1,0 +1,27 @@
+<div class="selector">
+  <button class="flecha" aria-label="Entrenador anterior" (click)="anterior.emit()">&lt;</button>
+
+  <article class="tarjeta">
+    <div class="contenido">
+      <div class="retrato">
+        <img
+          [src]="entrenador.imagen || sinImagen"
+          [alt]="entrenador.nombre"
+          (error)="usarImagenGenerica($event)"
+        />
+      </div>
+
+      <div class="datos">
+        <h2>{{ entrenador.nombre }}</h2>
+        <p><span>Ciudad</span><strong>{{ entrenador.ciudad || 'Sin ciudad' }}</strong></p>
+        <p><span>Pokémon</span><strong>{{ total }}</strong></p>
+        <p><span>Nivel más alto</span><strong>{{ nivelMaximo }}</strong></p>
+        <button class="escoger" (click)="escoger.emit()">Escoger</button>
+      </div>
+    </div>
+
+    <footer>{{ posicion }}</footer>
+  </article>
+
+  <button class="flecha" aria-label="Entrenador siguiente" (click)="siguiente.emit()">&gt;</button>
+</div>

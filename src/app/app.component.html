@@ -1,13 +1,35 @@
-<h1>Pokédex</h1>
+<main>
+  @if (cargando) {
+    <p class="mensaje">Cargando...</p>
+  } @else if (error) {
+    <p class="mensaje">{{ error }}</p>
+  } @else if (entrenadores.length === 0) {
+    <p class="mensaje">No hay entrenadores registrados.</p>
+  } @else if (vista === 'inicio') {
+    <h1>Pokédex</h1>
+    <p class="mensaje">¿Con qué entrenador vas?</p>
 
-@if (error) {
-  <p>{{ error }}</p>
-} @else {
-  <p>Total: {{ pokemones.length }}</p>
+    <app-entrenador-card
+      [entrenador]="entrenador"
+      [total]="equipoDe(entrenador).length"
+      [nivelMaximo]="nivelMaximo(entrenador)"
+      [posicion]="'Entrenador ' + (indice + 1) + ' de ' + entrenadores.length"
+      (anterior)="cambiar(-1)"
+      (siguiente)="cambiar(1)"
+      (escoger)="abrirEquipo(entrenador)"
+    />
 
-  <ul>
-    @for (pokemon of pokemones; track pokemon.id) {
-      <li>{{ pokemon.nombre }} - {{ pokemon.tipo }} - Nivel {{ pokemon.nivel }}</li>
-    }
-  </ul>
-}
+    <button class="todos" (click)="abrirEquipo(null)">Ver todos los Pokémon</button>
+  } @else {
+    <button (click)="vista = 'inicio'">&lt; Entrenadores</button>
+    <h1>{{ elegido ? 'Equipo de ' + elegido.nombre : 'Todos los Pokémon' }}</h1>
+
+    <ul class="mensaje">
+      @for (pokemon of visibles; track pokemon.id) {
+        <li>{{ pokemon.nombre }} - Nivel {{ pokemon.nivel }}</li>
+      } @empty {
+        <li>No hay Pokémon registrados.</li>
+      }
+    </ul>
+  }
+</main>
