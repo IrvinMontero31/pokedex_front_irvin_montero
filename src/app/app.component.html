@@ -26,6 +26,36 @@
       <h1>{{ elegido ? 'Equipo de ' + elegido.nombre : 'Todos los Pokémon' }}</h1>
     </div>
 
+    @if (equipo.length > 0) {
+      <div class="filtros">
+        <label>
+          Buscar
+          <input type="search" placeholder="Nombre" [(ngModel)]="busqueda" />
+        </label>
+
+        <label>
+          Tipo
+          <select [(ngModel)]="tipo">
+            <option value="">Todos</option>
+            @for (opcion of tiposDisponibles; track opcion) {
+              <option [value]="opcion">{{ opcion }}</option>
+            }
+          </select>
+        </label>
+
+        <label>
+          Nivel
+          <select [(ngModel)]="orden">
+            <option value="">Sin ordenar</option>
+            <option value="mayor">Mayor a menor</option>
+            <option value="menor">Menor a mayor</option>
+          </select>
+        </label>
+
+        <button (click)="limpiarFiltros()">Limpiar</button>
+      </div>
+    }
+
     @if (seleccionado) {
       <div class="equipo">
         <section class="cuadricula">
@@ -40,6 +70,8 @@
 
         <app-pokemon-detalle [pokemon]="seleccionado" />
       </div>
+    } @else if (equipo.length > 0) {
+      <p class="mensaje">Ningún Pokémon coincide con tu búsqueda.</p>
     } @else {
       <p class="mensaje">No hay Pokémon registrados.</p>
     }

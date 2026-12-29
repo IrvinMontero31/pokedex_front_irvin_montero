@@ -1,4 +1,5 @@
 import { Component, OnInit, inject } from '@angular/core';
+import { FormsModule } from '@angular/forms';
 import { forkJoin } from 'rxjs';
 import { EntrenadorCardComponent } from './components/entrenador-card/entrenador-card.component';
 import { PokemonCardComponent } from './components/pokemon-card/pokemon-card.component';
@@ -10,7 +11,7 @@ import { PokemonService } from './services/pokemon.service';
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [EntrenadorCardComponent, PokemonCardComponent, PokemonDetalleComponent],
+  imports: [FormsModule, EntrenadorCardComponent, PokemonCardComponent, PokemonDetalleComponent],
   templateUrl: './app.component.html',
   styleUrl: './app.component.css'
 })
@@ -23,6 +24,9 @@ export class AppComponent implements OnInit {
   vista: 'inicio' | 'equipo' = 'inicio';
   elegido: Entrenador | null = null;
   seleccionadoId: number | null = null;
+  tipo = '';
+  busqueda = '';
+  orden = '';
   cargando = true;
   error = '';
 
@@ -47,9 +51,26 @@ export class AppComponent implements OnInit {
     return this.entrenadores[this.indice];
   }
 
+  get equipo(): Pokemon[] {
+    return this.elegido ? this.equipoDe(this.elegido) : this.pokemones;
+  }
+
+  get tiposDisponibles(): string[] {
+    const tipos = this.equipo.flatMap((p) => [p.tipo, p.tipoSecundario ?? '']);
+    return [...new Set(tipos)].filter((t) => t !== '').sort();
+  }
+
   get visibles(): Pokemon[] {
-    const elegido = this.elegido;
-    return elegido ? this.equipoDe(elegido) : this.pokemones;
+    const texto = this.busqueda.trim().toLowerCase();
+    const lista = this.equipo.filter(
+      (p) =>
+        (this.tipo === '' || p.tipo === this.tipo || p.tipoSecundario === this.tipo) &&
+        p.nombre.toLowerCase().includes(texto)
+    );
+
+    if (this.orden === 'mayor') lista.sort((a, b) => b.nivel - a.nivel);
+    if (this.orden === 'menor') lista.sort((a, b) => a.nivel - b.nivel);
+    return lista;
   }
 
   get seleccionado(): Pokemon | null {
@@ -72,6 +93,13 @@ export class AppComponent implements OnInit {
   abrirEquipo(entrenador: Entrenador | null): void {
     this.elegido = entrenador;
     this.seleccionadoId = null;
+    this.limpiarFiltros();
     this.vista = 'equipo';
+  }
+
+  limpiarFiltros(): void {
+    this.tipo = '';
+    this.busqueda = '';
+    this.orden = '';
   }
 }
