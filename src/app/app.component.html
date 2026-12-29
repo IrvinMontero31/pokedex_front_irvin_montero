@@ -86,8 +86,11 @@
            <p class="mensaje">No hay Pokémon registrados.</p>
     }
 
+   @if (alerta) {
+      <p class="alerta" role="status">{{ alerta }}</p>
+    }
 
-        @if (porEliminar) {
+    @if (porEliminar) {
       <app-confirmar
         [mensaje]="'¿Eliminar a ' + porEliminar.nombre + '? Esta acción no se puede deshacer.'"
         [ocupado]="ocupado"

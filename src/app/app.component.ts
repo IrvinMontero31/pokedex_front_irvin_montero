@@ -41,6 +41,8 @@ export class AppComponent implements OnInit {
   porEliminar: Pokemon | null = null;
   ocupado = false;
   aviso = '';
+  alerta = '';
+  private temporizador?: ReturnType<typeof setTimeout>;
   cargando = true;
   error = '';
 
@@ -138,6 +140,9 @@ export class AppComponent implements OnInit {
       next: (actualizado) => {
         this.pokemones = this.pokemones.map((p) => (p.id === actualizado.id ? actualizado : p));
         this.seleccionadoId = actualizado.id;
+        this.mostrarAlerta(
+        `¡${actualizado.nombre} subió del nivel ${pokemon.nivel} al ${actualizado.nivel}!`
+        );
         this.ocupado = false;
       },
       error: (respuesta) => this.mostrarError(respuesta)
@@ -157,6 +162,13 @@ export class AppComponent implements OnInit {
       error: (respuesta) => this.mostrarError(respuesta)
     });
   }
+
+  private mostrarAlerta(texto: string): void {
+    clearTimeout(this.temporizador);
+    this.alerta = texto;
+    this.temporizador = setTimeout(() => (this.alerta = ''), 3000);
+  }
+
 
   private mostrarError(respuesta: HttpErrorResponse): void {
     this.aviso = respuesta.error?.mensaje ?? 'No se pudo conectar con el servidor';
