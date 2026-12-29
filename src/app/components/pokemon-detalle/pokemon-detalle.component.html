@@ -1,0 +1,36 @@
+<aside class="panel">
+  <div class="foto">
+    <img
+      [src]="pokemon.imagen || sinImagen"
+      [alt]="pokemon.nombre"
+      (error)="usarImagenGenerica($event)"
+    />
+  </div>
+
+  <div class="fila">
+    <h2>{{ pokemon.nombre }}</h2>
+    <strong>Nivel {{ pokemon.nivel }}</strong>
+  </div>
+
+  <div class="tipos">
+    <span class="tipo" [style.background]="colorTipo(pokemon.tipo)">{{ pokemon.tipo }}</span>
+    @if (pokemon.tipoSecundario) {
+      <span class="tipo" [style.background]="colorTipo(pokemon.tipoSecundario)">
+        {{ pokemon.tipoSecundario }}
+      </span>
+    }
+  </div>
+
+  <div class="hp">
+    <span>HP</span>
+    <div class="barra">
+      <div [style.width.%]="porcentajeHp" [style.background]="colorHp"></div>
+    </div>
+    <span>{{ pokemon.hp }}/{{ pokemon.hpMax }}</span>
+  </div>
+
+  <p>{{ pokemon.descripcion || 'Sin descripción' }}</p>
+
+  <div class="fila"><span>Entrenador</span><strong>{{ pokemon.entrenador.nombre }}</strong></div>
+  <div class="fila"><span>Captura</span><strong>{{ pokemon.fechaCaptura || 'Sin fecha' }}</strong></div>
+</aside>

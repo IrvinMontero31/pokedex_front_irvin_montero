@@ -1,0 +1,17 @@
+<button class="tarjeta" [class.activo]="activo" (click)="elegir.emit()">
+  <img
+    [src]="pokemon.imagen || sinImagen"
+    [alt]="pokemon.nombre"
+    (error)="usarImagenGenerica($event)"
+  />
+  <strong>{{ pokemon.nombre }}</strong>
+  <span>Nivel {{ pokemon.nivel }}</span>
+  <span class="tipos">
+    <span class="tipo" [style.background]="colorTipo(pokemon.tipo)">{{ pokemon.tipo }}</span>
+    @if (pokemon.tipoSecundario) {
+      <span class="tipo" [style.background]="colorTipo(pokemon.tipoSecundario)">
+        {{ pokemon.tipoSecundario }}
+      </span>
+    }
+  </span>
+</button>

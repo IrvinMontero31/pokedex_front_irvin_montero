@@ -29,7 +29,38 @@ app-entrenador-card {
   font-size: 1.1rem;
 }
 
-ul.mensaje {
-  padding-left: 44px;
-  line-height: 1.8;
+.barra-superior {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px;
+  width: 100%;
+}
+
+.equipo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  align-items: start;
+  gap: 24px;
+  width: 100%;
+}
+
+.cuadricula {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 18px;
+  padding: 20px;
+  border: 5px solid #2b2a33;
+  background: #dfb979;
+  box-shadow: 6px 6px 0 #2b2a33;
+}
+
+@media (max-width: 900px) {
+  .equipo {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  app-pokemon-detalle {
+    order: -1;
+  }
 }

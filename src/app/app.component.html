@@ -21,15 +21,27 @@
 
     <button class="todos" (click)="abrirEquipo(null)">Ver todos los Pokémon</button>
   } @else {
-    <button (click)="vista = 'inicio'">&lt; Entrenadores</button>
-    <h1>{{ elegido ? 'Equipo de ' + elegido.nombre : 'Todos los Pokémon' }}</h1>
+    <div class="barra-superior">
+      <button (click)="vista = 'inicio'">&lt; Entrenadores</button>
+      <h1>{{ elegido ? 'Equipo de ' + elegido.nombre : 'Todos los Pokémon' }}</h1>
+    </div>
 
-    <ul class="mensaje">
-      @for (pokemon of visibles; track pokemon.id) {
-        <li>{{ pokemon.nombre }} - Nivel {{ pokemon.nivel }}</li>
-      } @empty {
-        <li>No hay Pokémon registrados.</li>
-      }
-    </ul>
+    @if (seleccionado) {
+      <div class="equipo">
+        <section class="cuadricula">
+          @for (pokemon of visibles; track pokemon.id) {
+            <app-pokemon-card
+              [pokemon]="pokemon"
+              [activo]="pokemon.id === seleccionado.id"
+              (elegir)="seleccionadoId = pokemon.id"
+            />
+          }
+        </section>
+
+        <app-pokemon-detalle [pokemon]="seleccionado" />
+      </div>
+    } @else {
+      <p class="mensaje">No hay Pokémon registrados.</p>
+    }
   }
 </main>
