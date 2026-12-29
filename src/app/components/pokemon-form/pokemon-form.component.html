@@ -43,16 +43,23 @@
         <small>{{ errores['hpMax'] }}</small>
       </label>
 
-      <label>
-        Entrenador *
-        <select name="entrenadorId" [(ngModel)]="entrenadorId">
-          <option [ngValue]="null">Elige uno</option>
-          @for (entrenador of entrenadores; track entrenador.id) {
-            <option [ngValue]="entrenador.id">{{ entrenador.nombre }}</option>
-          }
-        </select>
-        <small>{{ errores['entrenadorId'] }}</small>
-      </label>
+            @if (entrenadorInicial === null) {
+        <label>
+          Entrenador *
+          <select name="entrenadorId" [(ngModel)]="entrenadorId">
+            <option [ngValue]="null">Elige uno</option>
+            @for (entrenador of entrenadores; track entrenador.id) {
+              <option [ngValue]="entrenador.id">{{ entrenador.nombre }}</option>
+            }
+          </select>
+          <small>{{ errores['entrenadorId'] }}</small>
+        </label>
+      } @else {
+        <div class="fijo">
+          <span>Entrenador</span>
+          <strong>{{ nombreEntrenador }}</strong>
+        </div>
+      }
 
       <label>
         Fecha de captura
@@ -60,16 +67,25 @@
         <small>{{ errores['fechaCaptura'] }}</small>
       </label>
 
-      <label class="ancho">
-        Imagen
-        <input
-          name="imagen"
-          maxlength="500"
-          placeholder="assets/pokemon/nombre.png"
-          [(ngModel)]="imagen"
-        />
+      <fieldset class="ancho">
+        <legend>Imagen</legend>
+
+        <div class="galeria">
+          <button type="button" [class.elegida]="imagen === ''" (click)="imagen = ''">
+            <img src="assets/sin-imagen.svg" alt="" />
+            <span>ninguna</span>
+          </button>
+
+          @for (ruta of imagenes; track ruta) {
+            <button type="button" [class.elegida]="imagen === ruta" (click)="imagen = ruta">
+              <img [src]="ruta" alt="" loading="lazy" />
+              <span>{{ nombreImagen(ruta) }}</span>
+            </button>
+          }
+        </div>
+
         <small>{{ errores['imagen'] }}</small>
-      </label>
+      </fieldset>
 
       <label class="ancho">
         Descripción

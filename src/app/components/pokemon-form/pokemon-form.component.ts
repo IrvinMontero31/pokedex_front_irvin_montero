@@ -1,3 +1,4 @@
+import { IMAGENES } from '../../utils/imagenes';
 import { HttpErrorResponse } from '@angular/common/http';
 import { AfterViewInit, Component, ElementRef, EventEmitter, Input, OnInit, Output, ViewChild, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
@@ -24,6 +25,7 @@ export class PokemonFormComponent implements OnInit, AfterViewInit {
   @ViewChild('ventana') ventana!: ElementRef<HTMLDialogElement>;
 
   readonly tipos = TIPOS;
+  readonly imagenes = IMAGENES;
   readonly hoy = new Date().toLocaleDateString('en-CA');
 
   nombre = '';
@@ -47,6 +49,16 @@ export class PokemonFormComponent implements OnInit, AfterViewInit {
   ngAfterViewInit(): void {
     this.ventana.nativeElement.showModal();
   }
+
+
+  get nombreEntrenador(): string {
+    return this.entrenadores.find((e) => e.id === this.entrenadorInicial)?.nombre ?? '';
+  }
+
+    nombreImagen(ruta: string): string {
+    return ruta.split('/').pop()!.split('.')[0];
+  }
+
 
   guardar(): void {
     this.mensaje = '';

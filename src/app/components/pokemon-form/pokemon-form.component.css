@@ -79,3 +79,84 @@ small {
     grid-template-columns: 1fr;
   }
 }
+
+fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+legend {
+  margin-bottom: 6px;
+  padding: 0;
+}
+
+.galeria {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+  gap: 8px;
+  max-height: 260px;
+  padding: 8px;
+  overflow-y: auto;
+  border: 4px solid #2b2a33;
+  background: #ffffff;
+}
+
+.galeria button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  padding: 8px 4px;
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+  font-size: 0.8rem;
+}
+
+.galeria button:hover {
+  background: #f3dca0;
+}
+
+.galeria button.elegida {
+  border-color: #2b2a33;
+  background: #efb65a;
+}
+
+.galeria button:active {
+  transform: none;
+}
+
+.galeria button:focus-visible {
+  outline-color: #1d4ed8;
+}
+
+.galeria img {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+}
+
+.galeria span {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+
+
+.fijo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.fijo strong {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 4px solid #2b2a33;
+  background: #dfb979;
+}
