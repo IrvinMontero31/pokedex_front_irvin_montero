@@ -1,0 +1,92 @@
+<dialog #ventana (cancel)="cancelar.emit()">
+  <form (ngSubmit)="guardar()" novalidate>
+    <h2>Registrar Pokémon</h2>
+
+    <div class="campos">
+      <label class="ancho">
+        Nombre *
+        <input name="nombre" maxlength="100" [(ngModel)]="nombre" />
+        <small>{{ errores['nombre'] }}</small>
+      </label>
+
+      <label>
+        Tipo *
+        <select name="tipo" [(ngModel)]="tipo">
+          <option value="">Elige uno</option>
+          @for (opcion of tipos; track opcion) {
+            <option [value]="opcion">{{ opcion }}</option>
+          }
+        </select>
+        <small>{{ errores['tipo'] }}</small>
+      </label>
+
+      <label>
+        Segundo tipo
+        <select name="tipoSecundario" [(ngModel)]="tipoSecundario">
+          <option value="">Ninguno</option>
+          @for (opcion of tipos; track opcion) {
+            <option [value]="opcion">{{ opcion }}</option>
+          }
+        </select>
+        <small>{{ errores['tipoSecundario'] }}</small>
+      </label>
+
+      <label>
+        Nivel *
+        <input name="nivel" type="number" min="1" max="100" [(ngModel)]="nivel" />
+        <small>{{ errores['nivel'] }}</small>
+      </label>
+
+      <label>
+        HP máximo
+        <input name="hpMax" type="number" min="1" placeholder="100" [(ngModel)]="hpMax" />
+        <small>{{ errores['hpMax'] }}</small>
+      </label>
+
+      <label>
+        Entrenador *
+        <select name="entrenadorId" [(ngModel)]="entrenadorId">
+          <option [ngValue]="null">Elige uno</option>
+          @for (entrenador of entrenadores; track entrenador.id) {
+            <option [ngValue]="entrenador.id">{{ entrenador.nombre }}</option>
+          }
+        </select>
+        <small>{{ errores['entrenadorId'] }}</small>
+      </label>
+
+      <label>
+        Fecha de captura
+        <input name="fechaCaptura" type="date" [max]="hoy" [(ngModel)]="fechaCaptura" />
+        <small>{{ errores['fechaCaptura'] }}</small>
+      </label>
+
+      <label class="ancho">
+        Imagen
+        <input
+          name="imagen"
+          maxlength="500"
+          placeholder="assets/pokemon/nombre.png"
+          [(ngModel)]="imagen"
+        />
+        <small>{{ errores['imagen'] }}</small>
+      </label>
+
+      <label class="ancho">
+        Descripción
+        <textarea name="descripcion" rows="3" maxlength="500" [(ngModel)]="descripcion"></textarea>
+        <small>{{ errores['descripcion'] }}</small>
+      </label>
+    </div>
+
+    @if (mensaje) {
+      <p class="aviso" role="alert">{{ mensaje }}</p>
+    }
+
+    <div class="acciones">
+      <button type="button" (click)="cancelar.emit()">Cancelar</button>
+      <button type="submit" class="principal" [disabled]="guardando">
+        {{ guardando ? 'Guardando...' : 'Guardar' }}
+      </button>
+    </div>
+  </form>
+</dialog>

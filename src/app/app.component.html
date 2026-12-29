@@ -24,6 +24,7 @@
     <div class="barra-superior">
       <button (click)="vista = 'inicio'">&lt; Entrenadores</button>
       <h1>{{ elegido ? 'Equipo de ' + elegido.nombre : 'Todos los Pokémon' }}</h1>
+      <button class="registrar" (click)="mostrarFormulario = true">Registrar nuevo</button>
     </div>
 
     @if (equipo.length > 0) {
@@ -73,7 +74,16 @@
     } @else if (equipo.length > 0) {
       <p class="mensaje">Ningún Pokémon coincide con tu búsqueda.</p>
     } @else {
-      <p class="mensaje">No hay Pokémon registrados.</p>
+           <p class="mensaje">No hay Pokémon registrados.</p>
+    }
+
+    @if (mostrarFormulario) {
+      <app-pokemon-form
+        [entrenadores]="entrenadores"
+        [entrenadorInicial]="elegido?.id ?? null"
+        (guardado)="agregar($event)"
+        (cancelar)="mostrarFormulario = false"
+      />
     }
   }
 </main>

@@ -37,6 +37,15 @@ app-entrenador-card {
   width: 100%;
 }
 
+.registrar {
+  margin-left: auto;
+  background: #e0913c;
+}
+
+.registrar:hover {
+  background: #eda859;
+}
+
 .filtros {
   display: flex;
   flex-wrap: wrap;

@@ -4,6 +4,7 @@ import { forkJoin } from 'rxjs';
 import { EntrenadorCardComponent } from './components/entrenador-card/entrenador-card.component';
 import { PokemonCardComponent } from './components/pokemon-card/pokemon-card.component';
 import { PokemonDetalleComponent } from './components/pokemon-detalle/pokemon-detalle.component';
+import { PokemonFormComponent } from './components/pokemon-form/pokemon-form.component';
 import { Entrenador } from './models/entrenador.model';
 import { Pokemon } from './models/pokemon.model';
 import { PokemonService } from './services/pokemon.service';
@@ -11,7 +12,13 @@ import { PokemonService } from './services/pokemon.service';
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [FormsModule, EntrenadorCardComponent, PokemonCardComponent, PokemonDetalleComponent],
+    imports: [
+    FormsModule,
+    EntrenadorCardComponent,
+    PokemonCardComponent,
+    PokemonDetalleComponent,
+    PokemonFormComponent
+  ],
   templateUrl: './app.component.html',
   styleUrl: './app.component.css'
 })
@@ -27,6 +34,7 @@ export class AppComponent implements OnInit {
   tipo = '';
   busqueda = '';
   orden = '';
+  mostrarFormulario = false;
   cargando = true;
   error = '';
 
@@ -102,4 +110,17 @@ export class AppComponent implements OnInit {
     this.busqueda = '';
     this.orden = '';
   }
+
+    agregar(nuevo: Pokemon): void {
+    this.pokemones = [...this.pokemones, nuevo];
+
+    if (this.elegido) {
+      this.elegido = nuevo.entrenador;
+    }
+
+    this.limpiarFiltros();
+    this.seleccionadoId = nuevo.id;
+    this.mostrarFormulario = false;
+  }
+
 }
